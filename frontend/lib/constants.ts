@@ -65,6 +65,7 @@ export const NAV_LINKS_AFTER_MEGA = [
   { label: "Services", href: "/services" },
   { label: "Tools", href: "/tools" },
   { label: "Software", href: "/software" },
+  { label: "How We Help", href: "/how-we-help.html" },
 ] as const;
 
 /** @deprecated Use NAV_LINKS_BEFORE_MEGA + NAV_LINKS_AFTER_MEGA */

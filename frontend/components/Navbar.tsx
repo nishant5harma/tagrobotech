@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import {
   CONTACT_PHONE,
   MEGA_MENU_ORDER,
@@ -87,6 +87,29 @@ function CloseIcon() {
   );
 }
 
+type NavHrefProps = {
+  href: string;
+  className?: string;
+  onClick?: () => void;
+  children: ReactNode;
+};
+
+// Static pages in /public (e.g. the 3D demo) need a full page load, not client routing.
+function NavHref({ href, className, onClick, children }: NavHrefProps) {
+  if (href.endsWith(".html")) {
+    return (
+      <a href={href} className={className} onClick={onClick}>
+        {children}
+      </a>
+    );
+  }
+  return (
+    <Link href={href} className={className} onClick={onClick}>
+      {children}
+    </Link>
+  );
+}
+
 const SOCIAL_ICONS = {
   Facebook: FacebookIcon,
   Instagram: InstagramIcon,
@@ -144,7 +167,7 @@ export default function Navbar({ visible = true, megaMenus = {}, branding }: Nav
     if (mobile) {
       return (
         <li key={link.href}>
-          <Link
+          <NavHref
             href={link.href}
             onClick={() => setMenuOpen(false)}
             className={`block rounded-xl px-4 py-3.5 text-[16px] tracking-[-0.015em] transition-colors ${
@@ -154,14 +177,14 @@ export default function Navbar({ visible = true, megaMenus = {}, branding }: Nav
             }`}
           >
             {link.label}
-          </Link>
+          </NavHref>
         </li>
       );
     }
 
     return (
       <li key={link.href}>
-        <Link
+        <NavHref
           href={link.href}
           className={`relative whitespace-nowrap px-3.5 py-2 text-[15px] tracking-[-0.015em] transition-colors ${
             isActive(link.href)
@@ -176,7 +199,7 @@ export default function Navbar({ visible = true, megaMenus = {}, branding }: Nav
               aria-hidden="true"
             />
           ) : null}
-        </Link>
+        </NavHref>
       </li>
     );
   }
