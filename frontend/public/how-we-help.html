@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Fridge tracker 3D demo</title>
+<title>Asset Tracking 3D Demo | Tag RoBo Tech</title>
 <meta name="claude:search" content="Interactive 3D product demo of a 4G GPS tracker for shop fridges and freezers. Fly over a real 3D map of Cyber City, Gurgaon at night, where every light is a fridge, dive into a shop, open the fridge canopy to see the tracker, then unplug it, warm it up or take it away and watch the alerts arrive, with a live Fridge Monitor dashboard showing the map and temperatures. Has music, sound effects and a voiced tour. Dark cinematic look, navy and orange. A 3D sales demo or product configurator by Tag RoBo Tech.">
 <style>@font-face {
   font-family: 'Figtree';
@@ -39,7 +39,7 @@ body::before{content:"";position:fixed;z-index:1;inset:0 0 auto;height:110px;bac
 #path button[aria-current]{background:var(--ink);color:var(--navy)}
 #left{position:fixed;z-index:2;left:22px;top:50%;transform:translateY(-50%);width:270px;transition:opacity .5s,visibility .5s}
 #left h1{font-size:36px;line-height:1.05;font-weight:700;margin:0 0 10px;letter-spacing:-.02em;text-wrap:balance}
-#left p{margin:0 0 16px;color:var(--dim)}
+#left p{margin:0 0 16px;color:var(--dim)} #left .eyebrow{display:block;margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#f97316}
 body:not([data-stage=city]) #left{opacity:0;visibility:hidden}
 #legend{display:grid;gap:2px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:6px}
 #legend button{display:flex;align-items:center;gap:10px;border:0;background:none;padding:6px 10px;font-weight:500}
@@ -162,8 +162,9 @@ body.dash .al{animation:in .5s cubic-bezier(.2,1.3,.4,1),gone .5s 7s forwards;bo
 </header>
 <nav id="path" aria-label="Where you are"></nav>
 <section id="left">
- <h1>Where is every fridge tonight?</h1>
- <p>This is Cyber City, Gurgaon. Each light is a fridge in a shop. Tap one to fly down to it.</p>
+ <span class="eyebrow">Asset Tracking</span>
+ <h1>Track every asset, live.</h1>
+ <p>See how we help with asset tracking. In this example, each light in Cyber City, Gurgaon is a fridge in a shop. Tap one to fly down to it.</p>
  <div id="legend" role="group" aria-label="Filter fridges by status"></div>
  <select id="go" aria-label="Go to a shop"></select>
 </section>
