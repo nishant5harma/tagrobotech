@@ -9,20 +9,23 @@ import {
   getSoftwareIntroSectionSoftwareFromPage,
   getSoftwareModulesSectionSoftwareFromPage,
 } from "@/lib/cms";
-import { buildCmsMetadata } from "@/lib/cms-slug-page";
+import { buildCmsMetadata, finalizeMetadata } from "@/lib/cms-slug-page";
 
 export async function generateMetadata(): Promise<Metadata> {
   const page = await getPublishedPage(process.env.CMS_SOFTWARE_SLUG || "software");
 
   if (!page) {
-    return {
-      title: "Footprints Software | Tag RoBo Tech",
-      description:
-        "Footprints — Tag RoBo Tech in-house asset tracking software customised per client with 9 modules and ERP integration via API.",
-    };
+    return finalizeMetadata(
+      {
+        title: "Footprints Software | Tag RoBo Tech",
+        description:
+          "Footprints — Tag RoBo Tech in-house asset tracking software customised per client with 9 modules and ERP integration via API.",
+      },
+      "/software"
+    );
   }
 
-  return buildCmsMetadata(page);
+  return finalizeMetadata(buildCmsMetadata(page), "/software");
 }
 
 export default async function SoftwarePage() {

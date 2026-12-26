@@ -726,6 +726,31 @@ router.get("/navigation/solutions", (req, res) =>
   sendPublicMegaMenu(req, res, SOLUTIONS_MEGA_MENU_KEY, getSolutionsMegaMenuSetting)
 );
 
+// Read-only list of published pages for the public sitemap.xml.
+router.get("/sitemap", async (_req, res) => {
+  try {
+    const result = await pool.query(
+      `SELECT p.slug, p.page_type, p.updated_at, p.published_at, s.robots
+       FROM pages p
+       LEFT JOIN page_seo s ON s.page_id = p.id
+       WHERE p.status = 'published'
+       ORDER BY p.page_type ASC, p.slug ASC`
+    );
+
+    const items = result.rows.map((row) => ({
+      slug: row.slug,
+      page_type: row.page_type,
+      updated_at: row.updated_at || row.published_at || null,
+      robots: row.robots || "index,follow",
+    }));
+
+    res.json({ items });
+  } catch (error) {
+    console.error("Public sitemap error:", error);
+    res.status(500).json({ error: "Failed to load sitemap" });
+  }
+});
+
 router.get("/settings/branding", async (req, res) => {
   try {
     const settings = {

@@ -132,14 +132,15 @@ function TabPanel({ tab }: { tab: AssetSolutionTab }) {
                   type="button"
                   onClick={() => setOpenFeature(isOpen ? -1 : index)}
                   className="flex w-full items-center justify-between gap-4 py-4 text-left"
+                  aria-expanded={isOpen}
                 >
                   <span className="text-[15px] font-medium text-[#111827]">{feature.title}</span>
                   <ChevronDown
                     className={`h-4 w-4 shrink-0 text-neutral-400 transition ${isOpen ? "rotate-180" : ""}`}
                   />
                 </button>
-                {isOpen && feature.description ? (
-                  <p className="pb-4 pr-8 text-[14px] leading-7 text-neutral-600">
+                {feature.description ? (
+                  <p hidden={!isOpen} className="pb-4 pr-8 text-[14px] leading-7 text-neutral-600">
                     {feature.description}
                   </p>
                 ) : null}

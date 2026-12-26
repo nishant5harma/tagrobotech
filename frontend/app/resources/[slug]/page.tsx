@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: ResourcePageProps): Promise<M
   const page = await getPublishedPage(slug);
 
   if (!page) {
-    return { title: "Resource not found | Tag RoBo Tech" };
+    return { title: "Resource not found", robots: "noindex,follow" };
   }
 
   return buildCmsMetadata(page);

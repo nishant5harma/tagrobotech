@@ -14,13 +14,20 @@ import {
   toClientCarouselData,
 } from "@/lib/cms";
 import { getMetadataForStaticSlug } from "@/lib/cms-slug-page";
+import { SITE_NAME } from "@/lib/seo";
 
 export async function generateMetadata(): Promise<Metadata> {
-  return getMetadataForStaticSlug(process.env.CMS_HOME_SLUG || "/", {
-    title: "Tag RoBo Tech | Pioneers of Enterprise Asset Tracking",
+  const metadata = await getMetadataForStaticSlug(process.env.CMS_HOME_SLUG || "/", {
+    title: "Pioneers of Enterprise Asset Tracking",
     description:
       "Tag RoBo Tech pioneered enterprise asset tracking in India — RFID, IoT, BLE, and robotics solutions for assets, inventory, fleet, and more.",
-  });
+  }, "/");
+
+  // The root layout's title template does not apply to the page in its own segment,
+  // so the home page adds the brand itself.
+  return typeof metadata.title === "string"
+    ? { ...metadata, title: { absolute: `${metadata.title} | ${SITE_NAME}` } }
+    : metadata;
 }
 
 export default async function Home() {

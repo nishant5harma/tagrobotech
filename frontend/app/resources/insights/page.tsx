@@ -3,13 +3,14 @@ import Link from "next/link";
 import CmsImage from "@/components/CmsImage";
 import Footer from "@/components/Footer";
 import SiteNavbar from "@/components/SiteNavbar";
+import { finalizeMetadata } from "@/lib/cms-slug-page";
 import { getPublishedContentList, resolveCmsMediaUrl, type CmsContentListItem } from "@/lib/cms";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = finalizeMetadata({
   title: "Insights | Blog & Case Studies | Tag RoBo Tech",
   description:
     "Browse Tag RoBo Tech blogs and case studies on RFID asset tracking inventory control FAR verification and enterprise operations.",
-};
+}, "/resources/insights");
 
 function formatDate(value: string | null | undefined) {
   if (!value) return null;

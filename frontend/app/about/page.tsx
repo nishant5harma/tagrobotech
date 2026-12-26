@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
     title: "About Us | Tag RoBo Tech",
     description:
       "Learn about Tag RoBo Tech, our 13-year journey, tracking expertise, robotics-led execution, ERP integration, and the global client network we serve.",
-  });
+  }, "/about");
 }
 
 export default async function AboutPage() {

@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import {
   mergePageFaqSectionData,
   type PageFaqSectionData,
 } from "@/lib/page-faq-section";
+import { buildFaqSchema, jsonLd } from "@/lib/seo";
 
 type PageFaqSectionProps = {
   data?: PageFaqSectionData | null;
@@ -14,9 +15,14 @@ type PageFaqSectionProps = {
 export default function PageFaqSection({ data }: PageFaqSectionProps) {
   const section = mergePageFaqSectionData(data);
   const [openIndex, setOpenIndex] = useState(0);
+  const faqSchema = buildFaqSchema(section.items);
+  const idPrefix = useId();
 
   return (
     <section className="bg-[linear-gradient(180deg,#ffffff_0%,#fff7f3_100%)] py-16 sm:py-20">
+      {faqSchema ? (
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(faqSchema) }} />
+      ) : null}
       <div className="mx-auto w-[min(92%,1280px)] px-4">
         <div className="mx-auto max-w-3xl text-center">
           {section.tagline ? (
@@ -48,6 +54,7 @@ export default function PageFaqSection({ data }: PageFaqSectionProps) {
                   onClick={() => setOpenIndex(isOpen ? -1 : index)}
                   className="flex w-full items-center justify-between gap-4 py-5 text-left"
                   aria-expanded={isOpen}
+                  aria-controls={item.answer ? `${idPrefix}-answer-${index}` : undefined}
                 >
                   <span className="text-[15px] font-semibold text-[#111827] sm:text-[16px]">
                     {item.question}
@@ -56,8 +63,13 @@ export default function PageFaqSection({ data }: PageFaqSectionProps) {
                     className={`h-4 w-4 shrink-0 text-neutral-400 transition ${isOpen ? "rotate-180" : ""}`}
                   />
                 </button>
-                {isOpen && item.answer ? (
-                  <p className="pb-5 pr-8 text-[14px] leading-7 text-neutral-600 sm:text-[15px]">
+                {/* Every answer stays in the HTML so search engines can read it; closed ones are only hidden. */}
+                {item.answer ? (
+                  <p
+                    id={`${idPrefix}-answer-${index}`}
+                    hidden={!isOpen}
+                    className="pb-5 pr-8 text-[14px] leading-7 text-neutral-600 sm:text-[15px]"
+                  >
                     {item.answer}
                   </p>
                 ) : null}

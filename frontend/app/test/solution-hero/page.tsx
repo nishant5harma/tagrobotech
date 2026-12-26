@@ -5,6 +5,7 @@ import SiteNavbar from "@/components/SiteNavbar";
 import { DEFAULT_PAGE_HERO_SECTION } from "@/lib/page-hero-section";
 
 export const metadata: Metadata = {
+  robots: "noindex,nofollow",
   title: "Manufacturing | Solutions | Tag RoBo Tech",
   description:
     "Optimize manufacturing efficiency with smart asset management — real-time visibility, predictive maintenance, and compliance across production lines.",

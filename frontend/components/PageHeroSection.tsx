@@ -10,6 +10,7 @@ import {
   type PageHeroContext,
   type PageHeroSectionData,
 } from "@/lib/page-hero-section";
+import { linkableCrumbHref } from "@/lib/seo";
 
 type PageHeroSectionProps = {
   data?: PageHeroSectionData | null;
@@ -113,10 +114,12 @@ export default function PageHeroSection({ data, context }: PageHeroSectionProps)
           {section.breadcrumbs.map((crumb, index) => (
             <span key={`${crumb.label}-${index}`} className="inline-flex items-center gap-1.5">
               {index > 0 ? <ChevronRight className="h-3.5 w-3.5 text-neutral-300" /> : null}
-              {crumb.href ? (
-                <Link href={crumb.href} className="transition-colors hover:text-[#0f2744]">
+              {linkableCrumbHref(crumb.href) ? (
+                <Link href={linkableCrumbHref(crumb.href)!} className="transition-colors hover:text-[#0f2744]">
                   {crumb.label}
                 </Link>
+              ) : crumb.href ? (
+                <span>{crumb.label}</span>
               ) : (
                 <span className="font-medium text-neutral-700">{crumb.label}</span>
               )}
