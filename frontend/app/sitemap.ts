@@ -1,8 +1,8 @@
 import type { MetadataRoute } from "next";
 import { absoluteUrl } from "@/lib/seo";
 
-// Rebuilt at most once an hour so newly published CMS pages appear without a deploy.
-export const revalidate = 3600;
+// Rebuilt at most every 5 minutes so newly published CMS pages appear without a deploy.
+export const revalidate = 300;
 
 const CMS_API_URL =
   process.env.CMS_API_URL || process.env.NEXT_PUBLIC_CMS_API_URL || "http://localhost:4000";

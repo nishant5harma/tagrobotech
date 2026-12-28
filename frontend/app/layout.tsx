@@ -76,6 +76,13 @@ async function buildSiteSchema() {
         ...(phone ? { telephone: phone } : {}),
         ...(address ? { address } : {}),
         areaServed: { "@type": "Country", name: "India" },
+        knowsAbout: [
+          "Physical verification of fixed assets",
+          "Fixed asset register reconciliation",
+          "Asset tagging",
+          "RFID asset tracking",
+          "Asset management software",
+        ],
         ...(sameAs.length ? { sameAs } : {}),
         ...(phone
           ? {
