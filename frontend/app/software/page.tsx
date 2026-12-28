@@ -17,9 +17,9 @@ export async function generateMetadata(): Promise<Metadata> {
   if (!page) {
     return finalizeMetadata(
       {
-        title: "Footprints Software | Tag RoBo Tech",
+        title: "Asset, Spares & Checklist Software | Tag RoBo Tech",
         description:
-          "Footprints — Tag RoBo Tech in-house asset tracking software customised per client with 9 modules and ERP integration via API.",
+          "Software from Tag RoBo Tech for asset management, spares and tools, checklists and events. See screens and request a demo.",
       },
       "/software"
     );

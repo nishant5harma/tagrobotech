@@ -16,6 +16,7 @@ const SERVICES: [string, string, string][] = [
   ["Stores and spares audit", "/solutions/stores-spares-audit", "Verification of spare parts and stores"],
   ["GPS and fleet", "/features/gps-fleet", "Location tracking for vehicles and movable equipment"],
   ["BLE and IoT sensors", "/features/ble-iot", "Presence, temperature and humidity signals"],
+  ["Software products", "/software", "Asset management (AMS), spares and tools, checklist and event management software"],
   ["Asset management software", "/solutions/ams-applications", "Asset register, mobile verification and ERP integration"],
 ];
 

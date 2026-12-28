@@ -1,6 +1,7 @@
 "use client";
 
 import HeroSectionSoftware from "@/components/HeroSectionSoftware";
+import SoftwareProductsSection from "@/components/SoftwareProductsSection";
 import SoftwareIntroSectionSoftware from "@/components/SoftwareIntroSectionSoftware";
 import SoftwareModulesSectionSoftware from "@/components/SoftwareModulesSectionSoftware";
 import SoftwareCtaSectionSoftware from "@/components/SoftwareCtaSectionSoftware";
@@ -40,6 +41,7 @@ export default function SoftwarePageExperience({
   return (
     <main className="overflow-hidden bg-white pt-[108px]">
       <HeroSectionSoftware data={heroData} />
+      <SoftwareProductsSection />
       <SoftwareIntroSectionSoftware data={introData} />
       <SoftwareModulesSectionSoftware data={modulesData} />
       <SoftwareCtaSectionSoftware data={ctaData} />
