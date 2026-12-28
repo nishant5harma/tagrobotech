@@ -9,7 +9,7 @@ export async function generateMetadata(): Promise<Metadata> {
   return getMetadataForStaticSlug("case-studies", {
     title: "Case Studies | Tag RoBo Tech",
     description:
-      "See how Tag RoBo Tech helps enterprises improve visibility, compliance, and efficiency with tracking solutions.",
+      "Case studies on fixed asset verification, RFID and barcode tracking, drawn from official public reports, with practical lessons for your own sites.",
   });
 }
 
@@ -21,7 +21,7 @@ export default async function CaseStudiesPage() {
       <SiteNavbar />
       <ContentArchivePage
         title="Case Studies"
-        description="Real-world implementations, outcomes, and lessons from Tag RoBo Tech deployments."
+        description="Practical lessons in asset verification, tagging and tracking, drawn from official public reports."
         eyebrow="Case Studies"
         items={items}
         basePath="/case-studies"
