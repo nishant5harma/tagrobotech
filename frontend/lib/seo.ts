@@ -32,6 +32,25 @@ export function absoluteUrl(path: string) {
 }
 
 /**
+ * The public address of an image for Open Graph and JSON-LD. The CMS can return uploads
+ * on the server's own IP, which does not serve them, so /uploads files always use SITE_URL.
+ */
+export function publicImageUrl(src: unknown) {
+  const raw = typeof src === "string" ? src.trim() : "";
+  if (!raw) return "";
+  if (/^https?:\/\//i.test(raw)) {
+    try {
+      const { pathname } = new URL(raw);
+      if (pathname.startsWith("/uploads/")) return absoluteUrl(pathname);
+    } catch {
+      // Malformed URL: return it unchanged.
+    }
+    return raw;
+  }
+  return absoluteUrl(raw);
+}
+
+/**
  * The canonical URL for a page. A canonical stored in the CMS is kept only when it
  * points to another website; any address on this site (www, non-www, localhost,
  * relative, or a path that does not exist) becomes the page's own www address.

@@ -6,6 +6,7 @@ import {
   cleanPageTitle,
   jsonLd,
   organizationId,
+  publicImageUrl,
   type BreadcrumbItem,
 } from "@/lib/seo";
 
@@ -40,7 +41,7 @@ function buildDefaultSchema(page: CmsPageResponse, url: string) {
       description: page.page.excerpt || page.page.title,
       datePublished: page.page.published_at || undefined,
       author: page.page.author_name ? { "@type": "Person", name: page.page.author_name } : undefined,
-      image: page.page.featured_image_url || undefined,
+      image: publicImageUrl(page.page.featured_image_url) || undefined,
       mainEntityOfPage: url,
       publisher: { "@id": organizationId() },
     };
@@ -54,7 +55,7 @@ function buildDefaultSchema(page: CmsPageResponse, url: string) {
       description: page.page.excerpt || page.page.title,
       datePublished: page.page.published_at || undefined,
       about: page.page.industry || undefined,
-      image: page.page.featured_image_url || undefined,
+      image: publicImageUrl(page.page.featured_image_url) || undefined,
       mainEntityOfPage: url,
       publisher: { "@id": organizationId() },
     };

@@ -6,7 +6,7 @@ import CmsStructuredData from "@/components/CmsStructuredData";
 import Footer from "@/components/Footer";
 import SiteNavbar from "@/components/SiteNavbar";
 import { getPublishedPage } from "@/lib/cms";
-import { SITE_NAME, cleanPageTitle, resolveCanonical } from "@/lib/seo";
+import { SITE_NAME, cleanPageTitle, publicImageUrl, resolveCanonical } from "@/lib/seo";
 
 type CmsSlugPageProps = {
   params: Promise<{ slug: string }>;
@@ -60,9 +60,7 @@ export function buildCmsMetadata(page: NonNullable<Awaited<ReturnType<typeof get
   const canonicalUrl = resolveCanonical(seo.canonical_url, canonicalPath);
   const ogTitle = cleanPageTitle(String(seo.og_title || title));
   const ogDescription = String(seo.og_description || description);
-  const ogImageUrl = String(
-    seo.og_image_url || page.page.featured_image_url || ""
-  );
+  const ogImageUrl = publicImageUrl(seo.og_image_url || page.page.featured_image_url);
   const robots = String(seo.robots || "index,follow");
   const metaKeywords = String(seo.meta_keywords || "")
     .split(",")

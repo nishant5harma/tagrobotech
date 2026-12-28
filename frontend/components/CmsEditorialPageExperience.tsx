@@ -51,6 +51,8 @@ export default function CmsEditorialPageExperience({ page }: CmsEditorialPageExp
                 src={resolveCmsMediaUrl(page.page.featured_image_url)}
                 alt={page.page.featured_image_alt || page.page.title}
                 fill
+                loading="eager"
+                fetchPriority="high"
                 className="object-cover"
               />
             </div>
