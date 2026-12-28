@@ -21,8 +21,10 @@ export default function MegaMenuDropdown({
   const featuredImage = featuredImageSrc(menu.featured);
 
   return (
+    // Not positioned, so the panel centres on the full-width header instead of this link.
+    // Full header height keeps the hover unbroken between the link and the panel.
     <li
-      className="relative"
+      className="flex h-[72px] items-center"
       onMouseEnter={() => onOpenChange(true)}
       onMouseLeave={() => onOpenChange(false)}
     >
@@ -51,7 +53,7 @@ export default function MegaMenuDropdown({
       </button>
 
       <div
-        className={`absolute left-1/2 top-full z-50 w-[min(96vw,1180px)] -translate-x-1/2 pt-3 transition-all duration-200 ${
+        className={`absolute left-1/2 top-full z-50 w-[min(96vw,1180px)] -translate-x-1/2 pt-2 transition-all duration-200 ${
           open
             ? "pointer-events-auto translate-y-0 opacity-100"
             : "pointer-events-none -translate-y-1 opacity-0"
